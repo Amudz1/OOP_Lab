@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+nbproject/private/
+.classpath
+.project
+.settings/
+~$*.docx
