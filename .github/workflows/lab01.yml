@@ -1,0 +1,35 @@
+name: Проверка Lab01
+on:
+  push:
+    paths:
+      - 'Lab01/**'
+      - '!Lab01/*.docx'
+      - '!Lab01/*.md'
+      - '.github/workflows/lab01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  javafx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Собрать три приложения
+        working-directory: Lab01
+        run: mvn -B clean package
+      - name: Проверить окна и кнопки
+        working-directory: Lab01
+        run: |
+          fx="$RUNNER_TEMP/javafx"
+          mvn -B -pl pets org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies \
+            -DincludeClassifiers=linux -DoutputDirectory="$fx"
+          apps="multiplication/target/classes:pets/target/classes:versions/target/classes"
+          xvfb-run -a java -Dprism.order=sw --module-path "$fx" --add-modules javafx.controls,javafx.fxml \
+            --class-path "$apps" checks/CheckWindows.java

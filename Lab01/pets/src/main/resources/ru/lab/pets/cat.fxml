@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.lab.pets.PetsController" alignment="CENTER" spacing="16"
+      prefHeight="310" prefWidth="350">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <ImageView fitWidth="150" fitHeight="150" preserveRatio="true" accessibleText="Кот">
+        <image><Image url="@images/cat.png"/></image>
+    </ImageView>
+    <Label text="Кот"><font><Font name="System Bold" size="22"/></font></Label>
+    <Button text="Показать собаку" onAction="#showDog"/>
+</VBox>

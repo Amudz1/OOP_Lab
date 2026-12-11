@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.lab.multiplication.TableController"
+      alignment="CENTER" spacing="14" prefWidth="360" prefHeight="250">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Сколько получится?"/>
+    <Label fx:id="question">
+        <font><Font name="System Bold" size="36"/></font>
+    </Label>
+    <TextField fx:id="answer" promptText="Ответ" alignment="CENTER" maxWidth="150"
+               onAction="#checkAnswer"/>
+    <Button text="Проверить" onAction="#checkAnswer"/>
+</VBox>
